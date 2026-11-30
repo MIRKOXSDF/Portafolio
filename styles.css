@@ -196,10 +196,12 @@ h1, h2, h3, h4,
     
 }
 .project-cards img {
-    width: 100%;
+     width: 100%;
     height: 260px;
     object-fit: contain;
-    object-position: center 5%; 
+    object-position: center;
+    background: #000;
+
 }
 
 .project-info {

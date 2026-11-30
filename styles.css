@@ -187,7 +187,7 @@ h1, h2, h3, h4,
     width: 100%;
     height: 260px;
     object-fit: cover;
-    object-position: center 10%;
+    object-position: center;
     display: block;
 }
 .project-cards:hover {

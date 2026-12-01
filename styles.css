@@ -186,9 +186,10 @@ h1, h2, h3, h4,
 .project-card video {
     width: 100%;
     height: 260px;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     display: block;
+    background: #181818;
 }
 .project-cards:hover {
     transform: translateY(-6px);

@@ -258,6 +258,7 @@ h1, h2, h3, h4,
 
 .skill-card {
     background: #272727;
+     border: 1px solid rgba(159, 211, 199, 0.2);
     border-radius: 16px;
     padding: 30px 15px;
     display: flex;

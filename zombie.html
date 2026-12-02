@@ -300,7 +300,7 @@
             obj.transform.position = transform.position;
             Vector2 dir = obj.GetComponent<Meele>().direction;
             dir.x = direction;
-            obj.GetComponent<Meele>().direction = d;
+            obj.GetComponent<Meele>().direction = dir;
             audioSource.PlayOneShot(soundMeelePlayer);
         }
     }

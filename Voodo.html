@@ -225,6 +225,7 @@
         }
         else
         {
+           //detener la rotacion
             rotationTimer += Time.deltaTime;
 
             // Si el temporizador alcanza 2 segundos, reinicia la rotacion
@@ -266,16 +267,14 @@
         // Dirección desde los ojos del enemigo hacia el jugador
         Vector3 posPlayer = player - eyes.position;
 
-        // Distancia entre enemigo y jugador
+        // Distancia entre los ojos del enemigo y jugador
         float distanceToTarget = Vector3.Distance(eyes.position, 
         playerPosition.transform.position);
 
-        // Dibuja un rayo en la escena (solo para debug en Unity)
         Debug.DrawRay(eyes.position, posPlayer);
 
         // Verifica si el jugador está dentro del ángulo de visión
-        // Y dentro del rango permitido
-        // Angle=80
+        // Angle=80 , radius=40
         if (Vector3.Angle(transform.forward, posPlayer) < angle / 2
          && distanceToTarget < radius)
         {
@@ -284,10 +283,7 @@
               obstructionMask))
             {
                 timer = 0;
-
-                //Detecta al jugador
                 canSeePlayer = true;
-
                 enemyAudioManager.DetecPlayer();
             }
         }

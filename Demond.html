@@ -226,16 +226,15 @@
 <div class="code-block">
 <div class="resp-title"  id="paralizacion" >
 <h3>Codigo - Paralizacion</h3>
-<p>Verifica continuamente si quedan cargas (mostrando una "X" al agotarse) y si la energía alcanza 
-    los 200 puntos para habilitar el poder. Al presionar H, consume los recursos, actualiza la interfaz 
-    e inicia la corrutina ParalysisTimerRoutine para gestionar la barra de duración hasta finalizar el 
-    efecto. </p>
+<p>Implementé un sistema que permite activar una habilidad especial al acumular 200 puntos de energía y contar 
+    con recursos disponibles. Al utilizarla, consume los recursos correspondientes y gestiona su duración mediante
+     una corrutina "ParalysisTimerRoutine", actualizando visualmente la barra de tiempo restante y el estado de disponibilidad de la habilidad. </p>
 </div>
 
 <pre><code class="language-csharp">
     void Paralyzation()
     {
-        // Muestra el icono de aspa (X) cuando se agotan las cargas de la habilidad de paralización
+        // Muestra el icono de aspa (X) cuando se agotan los recursos de la habilidad de paralización
         blade.gameObject.SetActive(countParalizer <= 0);
 
         // Evalúa si la habilidad pasa a estar lista

@@ -196,12 +196,7 @@
                       enemigo, el proyectil le aplica daño. Este ataque permite al 
                       jugador defenderse a mayor distancia.</p>
                     
-                       <div class="header-right" > 
-                       <a class="link-card" href="#disparo"> 
-                         <span>Ver Codigo</span> 
-                       </a> 
-                     </div>
-                </div>
+                     
             
         </div>
 
@@ -218,12 +213,7 @@
 
                        
                  
-                     <div class="header-right"> 
-                       <a class="link-card"  href="#meele"> 
-                         <span>Ver Codigo</span> 
-                       </a> 
-                     </div>
-
+                    
                 
                     
                 </div>
@@ -231,89 +221,6 @@
         </div>
     </div>
 </section>
-
-
-<section class="project-content" >
-<div class="project-section">
-<div class="code-block">
-<div class="resp-title" id="disparo">
-<h3 >Codificacion - Ataque a distancia</h3>
-
-</div>
-
-<pre><code class="language-csharp">
-    void Shoot()
-    {
-        //Ataque a distancia
-        //Apreta la tecla "X" para poder disparar
-        if (Input.GetKeyDown(KeyCode.X) && ammo >= 1 && Time.timeScale > 0)
-        {
-            GameObject obj = Instantiate(bulletPrefab);
-            obj.transform.position = transform.position;
-            Vector2 dir = obj.GetComponent<Bullet>().direction;
-            dir.x = direction;
-            obj.GetComponent<Bullet>().direction = dir;   
-            ammo--;
-            bulletManager.SetBullet(ammo);
-            audioSource.PlayOneShot(soundShootPlayer);
-        } 
-               
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        //Recoges la municion de tus balas para poder disparar
-        if (collision.gameObject.CompareTag("Ammo"))
-        {
-            ammo++;
-            bulletManager.SetBullet(ammo);
-            Destroy(collision.gameObject);
-            audioSource.PlayOneShot(AmmoClip);
-        }
-
-    }
-
-
-</code></pre>
-</div>
-</div>
-
-
-
-<section class="project-content" >
-<div class="project-section">
-<div class="code-block">
-<div class="resp-title" id="meele">
-<h3 >Codificacion - Ataque Meele</h3>
-   
-                    
-</div>
-
-<pre><code class="language-csharp">
-    void Shoot()
-    {
-        //Ataque a Meele
-        //Apreta la tecla "Z" para poder atacar con tu trinche    
-        if (Input.GetKeyDown(KeyCode.Z) && Time.timeScale > 0)
-        {
-            GameObject obj = Instantiate(bulletPrefab2);
-            obj.transform.position = transform.position;
-            Vector2 dir = obj.GetComponent<Meele>().direction;
-            dir.x = direction;
-            obj.GetComponent<Meele>().direction = dir;
-            audioSource.PlayOneShot(soundMeelePlayer);
-        }
-    }
-  
-
-</code></pre>
-
-</div>
-</div>
-
-
-
-</section> 
 
 </section>
 <section class="project-links "> 

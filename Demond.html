@@ -242,7 +242,7 @@
           shieldActive.SetActive(true);                              
           shield = true;
           bottle -= AmountShield * Time.deltaTime / durationShield;
-          shieldBar.GetComponent<SliderShieldUI>().UpdateSliderShield(bottle);        
+          shieldBar.GetComponent&lt;SliderShieldUI&gt;().UpdateSliderShield(bottle);        
       }
       else if(Input.GetKeyUp(KeyCode.Space))
       {

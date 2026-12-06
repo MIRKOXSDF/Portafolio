@@ -226,59 +226,58 @@
 <div class="code-block">
 <div class="resp-title"  id="paralizacion" >
 <h3>Codigo - Paralizacion</h3>
+<p>Verifica continuamente si quedan cargas (mostrando una "X" al agotarse) y si la energía alcanza 
+    los 200 puntos para habilitar el poder. Al presionar H, consume los recursos, actualiza la interfaz 
+    e inicia la corrutina ParalysisTimerRoutine para gestionar la barra de duración hasta finalizar el 
+    efecto. </p>
 </div>
 
 <pre><code class="language-csharp">
-  void Paralyzation()
-  {
-     // Comprueba si la habilidad está disponible
-     if (sliderPlayerLife.powerCurrent >= 200 && countParalizer > 0 && !activeParalyzer)
-     {
-         textMessageParalyzation.SetActive(true);
-         activeParalyzer = true;
-     }
-     else if (countParalizer <= 0)
-     {
-         blade.gameObject.SetActive(true);
-     }
+    void Paralyzation()
+    {
+        // Muestra el icono de aspa (X) cuando se agotan las cargas de la habilidad de paralización
+        blade.gameObject.SetActive(countParalizer <= 0);
 
-     // Activa la habilidad y consume una carga
-     if (Input.GetKeyDown(KeyCode.H) && activeParalyzer && textMessageParalyzation.activeSelf)
-     {
-         sliderPlayerLife.powerCurrent = 0;
-         sliderPlayerLife.UpdatePowerSlider();
-         countParalizer--;
-         textMessageParalyzation.SetActive(false);
-         paralyzationBar.gameObject.SetActive(true);
-         timerParalyzation = maxTimerParalyzation;
+        // Evalúa si la habilidad pasa a estar lista
+        bool isReady = sliderPlayerLife.powerCurrent >= 200 && countParalizer > 0;
 
-         if (paralysisCoroutine != null)
-         {
-             StopCoroutine(paralysisCoroutine);
-         }
-         paralysisCoroutine = StartCoroutine(ParalysisTimerRoutine());
+        activeParalyzer = activeParalyzer || isReady;
+        textMessageParalyzation.SetActive(activeParalyzer && !paralyzationBar.gameObject.activeSelf);
 
-     }
-  }
+        // Presiona H para activar la habilidad de paralización
+        if (Input.GetKeyDown(KeyCode.H) && activeParalyzer)
+        {
+            sliderPlayerLife.powerCurrent = 0;
+            sliderPlayerLife.UpdatePowerSlider();
+            countParalizer--;
 
-  // Control del tiempo de paralización
-  private IEnumerator ParalysisTimerRoutine()
-  {
-     while (timerParalyzation > 0)
-     {
-         timerParalyzation -= Time.deltaTime * DelayTimer;
-         paralyzationBarFilled.fillAmount = timerParalyzation / maxTimerParalyzation;
+            textMessageParalyzation.SetActive(false);
+            paralyzationBar.gameObject.SetActive(true);
+            timerParalyzation = maxTimerParalyzation;
 
-         yield return null; 
-     }
+            if (paralysisCoroutine != null) StopCoroutine(paralysisCoroutine);
+            paralysisCoroutine = StartCoroutine(ParalysisTimerRoutine());
+        }
+    }
 
-     paralyzationBar.gameObject.SetActive(false);
-     timerParalyzation = 0;
-     activeParalyzer = false; 
-     paralysisCoroutine = null;
-  }  
+    // Control del tiempo de paralización
+    private IEnumerator ParalysisTimerRoutine()
+    {
+        while (timerParalyzation > 0)
+        {
+            timerParalyzation -= Time.deltaTime * DelayTimer;
+            paralyzationBarFilled.fillAmount = timerParalyzation / maxTimerParalyzation;
 
-  
+            yield return null; 
+        }
+
+        paralyzationBar.gameObject.SetActive(false);
+        timerParalyzation = 0;
+        activeParalyzer = false; 
+        paralysisCoroutine = null;
+    }
+
+
 </code></pre>
 
 
@@ -289,7 +288,7 @@
 <section class="project-links "> 
   <div class="links-container"> 
 
-    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/3136b3e347f8c2cdb2804f8a848dbf2902cd46d1/Assets/Scripts/Ninja.cs#L153-L218" target="_blank" class="link-card"> 
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/c57a34e52edcd0b80e53639eb8ad523265e24ba5/Assets/Scripts/Ninja.cs#L153-L213" target="_blank" class="link-card"> 
      <i class="fa-brands fa-github"></i>     
      <span>Codigo Completo</span> 
     </a> 

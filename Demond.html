@@ -190,11 +190,7 @@
                       <p> Al recoger el ítem, otorga protección al jugador. Tiene un uso limitado, 
                         por lo que debe activarse estratégicamente para resistir ataques.</p>
                     
-                       <div class="header-right" > 
-                       <a class="link-card" href="#escudo"> 
-                         <span>Ver Codigo</span> 
-                       </a> 
-                     </div>
+                      
                 </div>
             
         </div>
@@ -224,36 +220,8 @@
 </section>
 
 
-<section class="project-content" >
-<div class="project-section">
-<div class="code-block">
-<div class="resp-title" id="escudo">
-<h3 >Codificacion - Escudo</h3>
-</div>
 
-<pre><code class="language-csharp">
-  void Shield()
-  {
-      if (pause != null && pause.paused) return;
 
-      //Activa el escudo
-      if (Input.GetKey(KeyCode.Space) && bottle > 0)
-      {         
-          shieldActive.SetActive(true);                              
-          shield = true;
-          bottle -= AmountShield * Time.deltaTime / durationShield;
-          shieldBar.GetComponent&lt;SliderShieldUI&gt;().UpdateSliderShield(bottle);        
-      }
-      else if(Input.GetKeyUp(KeyCode.Space))
-      {
-          shieldActive.SetActive(false);
-          shield = false;
-      }
-  }
-</code></pre>
-
-</div>
-</div>
 
 
 
@@ -261,7 +229,7 @@
 <div class="project-section">
 <div class="code-block">
 <div class="resp-title"  id="paralizacion" >
-<h3>Codificacion - Botella de Paralizacion</h3>
+<h3>Codigo - Paralizacion</h3>
 </div>
 
 <pre><code class="language-csharp">
@@ -313,10 +281,6 @@
      activeParalyzer = false; 
      paralysisCoroutine = null;
   }
-
-
- 
-
 </code></pre>
 
 
@@ -328,7 +292,7 @@
 <section class="project-links "> 
   <div class="links-container"> 
 
-    <a href="https://github.com/MIRKOXSDF/Ciclo2/blob/main/Assets/Scripts/Ninja.cs" target="_blank" class="link-card"> 
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/3136b3e347f8c2cdb2804f8a848dbf2902cd46d1/Assets/Scripts/Ninja.cs#L153-L218" target="_blank" class="link-card"> 
      <i class="fa-brands fa-github"></i>     
      <span>Codigo Completo</span> 
     </a> 

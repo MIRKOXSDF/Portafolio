@@ -580,3 +580,14 @@ display: block;
 .transition-screen.exit-left{
     left: -100%;
 }
+.code-link {
+    color: #9fd3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.code-link:hover {
+    color: #73b988;
+    text-decoration: underline;
+}
+

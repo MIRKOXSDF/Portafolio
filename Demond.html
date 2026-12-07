@@ -226,8 +226,8 @@
 <div class="code-block">
 <div class="resp-title"  id="paralizacion" >
 <h3>Codigo - Paralizacion</h3>
-<p> Implementé una habilidad de paralización que se activa al acumular 200 puntos de energía y contar con recursos
-     disponibles. Al activarla, consume energía y actualiza una barra visual que indica el tiempo restante de la habilidad.
+<p> Implementé un sistema de paralización que gestiona los requisitos de activación, el consumo de recursos y 
+    la duración de la habilidad mediante una corrutina que muestra el control del tiempo que dura la habilidad.</p> 
 </div>
 <pre><code class="language-csharp">
     void Paralyzation()
@@ -248,8 +248,8 @@
             sliderPlayerLife.UpdatePowerSlider();
             countParalizer--;
 
-            textMessageParalyzation.SetActive(false);
-            paralyzationBar.gameObject.SetActive(true);
+            textMessageParalyzation.SetActive(false);        
+            paralyzationBar.gameObject.SetActive(true); // Cuando se activa detiene a todos los enemigos
             timerParalyzation = maxTimerParalyzation;
 
 
@@ -277,8 +277,42 @@
 
 
 </code></pre>
+<p>  Por ejemplo, en el script 
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/c57a34e52edcd0b80e53639eb8ad523265e24ba5/Assets/Scripts/Enemy_Normal.cs#L101-L124" target="_blank">Enemy_Normal.cs</a>,
+    vinculé la habilidad de paralización con el comportamiento de los enemigos
+    mediante una variable booleana que comprueba si la barra de tiempo de la
+    habilidad o el panel de diálogo están activos.
+   </p> 
+
+<pre><code class="language-csharp">
+    // Comprueba si la habilidad de paralización está activa
+    // o si hay un diálogo en pantalla.
+    bool isStopped = player.GetComponent&lt;Ninja&lt;().paralyzationBar.gameObject.activeSelf 
+    ||panelDialogue!=null&&panelDialogue.activeSelf;
+
+    if (isStopped)
+    {
+        agent.enabled = false;           
+        animator?.SetFloat("runEnemyBas", 0);
+    }
+    else
+    {
+        agent.enabled = true;
+
+        if (!agent.pathPending && agent.remainingDistance <= 0.2f)
+        {
+            GoToRandomPoint();
+        }
+        PlayerDetection();
+
+        if (Mathf.Abs(agent.velocity.x) > 0.1f)
+        {
+            GetComponent&lt;SpriteRenderer&lt;().flipX = agent.velocity.x < 0;
+        }
+    }
 
 
+</code></pre>
 
 </div>
 </div>

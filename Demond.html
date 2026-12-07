@@ -289,7 +289,7 @@
 <pre><code class="language-csharp">
     // Comprueba si la habilidad de paralización está activa
     // o si hay un diálogo en pantalla.
-    bool isStopped = player.GetComponent&lt;Ninja&lt;().paralyzationBar.gameObject.activeSelf 
+    bool isStopped = player.GetComponent&lt;Ninja&gt;().paralyzationBar.gameObject.activeSelf 
     ||panelDialogue!=null&&panelDialogue.activeSelf;
 
     if (isStopped)
@@ -309,7 +309,7 @@
 
         if (Mathf.Abs(agent.velocity.x) > 0.1f)
         {
-            GetComponent&lt;SpriteRenderer&lt;().flipX = agent.velocity.x < 0;
+            GetComponent&lt;SpriteRenderer&gt;().flipX = agent.velocity.x < 0;
         }
     }
 

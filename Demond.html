@@ -197,7 +197,7 @@
 
         <!-- PROJECT 2 -->
          <div class="project-card">
-             <video src="Videos/Demond2Gif.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Demond Destroyer"></video>
+             <video src="Videos/Paralizaicon Viodemp4.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Demond Destroyer"></video>
                 <div class="project-info">
                    <div class="resp-title">
                     <h3>Paralización</h3>
@@ -278,14 +278,14 @@
 
 </code></pre>
    <p>  
-  Como complemento al código anterior, añadí una variable booleana que controla si el enemigo se encuentra paralizado.   
-  <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afe624dcf6f28a3eed2ee1a00b2915fddf1d53b7/Assets/Scripts/Enemy_Normal.cs#L100-L124" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
+    Por ejemplo en el script  <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afe624dcf6f28a3eed2ee1a00b2915fddf1d53b7/Assets/Scripts/Enemy_Normal.cs#L100-L124" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
+    se añadio un boleano que gestiona si la habilidad de paralización está activa o hay un diálogo en pantalla, deteniendo el movimiento del enemigo mientras se cumple alguna de estas condiciones.
    </p> 
 
 <pre><code class="language-csharp">
     // Comprueba si la habilidad de paralización está activa
     // o si hay un diálogo en pantalla.
-    bool isStopped = player.GetComponent<Ninja>().paralyzationTimerUI.gameObject.activeSelf 
+    bool isStopped = player.GetComponent&lt;Ninja&gt;().paralyzationTimerUI.gameObject.activeSelf 
     ||panelDialogue!=null&&panelDialogue.activeSelf;
 
     if (isStopped)
@@ -305,7 +305,7 @@
 
         if (Mathf.Abs(agent.velocity.x) > 0.1f)
         {
-            GetComponent<SpriteRenderer>().flipX = agent.velocity.x < 0;
+            GetComponent&lt;SpriteRenderer&gt;().flipX = agent.velocity.x < 0;
         }
     }
 

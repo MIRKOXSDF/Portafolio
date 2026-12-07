@@ -226,34 +226,33 @@
 <div class="code-block">
 <div class="resp-title"  id="paralizacion" >
 <h3>Codigo - Paralizacion</h3>
-<p> Implementé la habilidad de paralización que gestiona los requisitos de activación, el consumo de recursos 
-    y su duración mediante una corrutina que controla el tiempo de la habilidad.
-     <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/c57a34e52edcd0b80e53639eb8ad523265e24ba5/Assets/Scripts/Ninja.cs#L153-L213" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
+<p> Implementé una habilidad de paralización que gestiona los requisitos de activación, el consumo de energía y cargas disponibles, 
+    así como su duración mediante una corrutina que actualiza visualmente el tiempo restante que dura la habilidad.
+     <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afe624dcf6f28a3eed2ee1a00b2915fddf1d53b7/Assets/Scripts/Ninja.cs#L153-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
 </p> 
 </div>
 <pre><code class="language-csharp">
-    void Paralyzation()
+       void ActivateParalyzation()
     {
-        // Muestra el icono de aspa (X) cuando se agotan los recursos de la habilidad de paralización
-        blade.gameObject.SetActive(countParalizer <= 0);
+        // Muestra el icono de aspa (X) cuando se agotan las cargas de la habilidad de paralización
+        chargesDepletedSprite.gameObject.SetActive(remainingParalyzationCharges <= 0);
 
         // Evalúa si la habilidad pasa a estar lista
-        bool isReady = sliderPlayerLife.powerCurrent >= 200 && countParalizer > 0;
+        bool canActivateParalyzation = sliderPlayerLife.energyPoints >= 200 && remainingParalyzationCharges > 0;
 
-        activeParalyzer = activeParalyzer || isReady;
-        textMessageParalyzation.SetActive(activeParalyzer && !paralyzationBar.gameObject.activeSelf);
+        isParalyzationReady = isParalyzationReady || canActivateParalyzation;
+        textMessageParalyzation.SetActive(isParalyzationReady && !paralyzationTimerUI.gameObject.activeSelf);
 
         // Presiona H para activar la habilidad de paralización
-        if (Input.GetKeyDown(KeyCode.H) && activeParalyzer)
+        if (Input.GetKeyDown(KeyCode.H) && isParalyzationReady)
         {
-            sliderPlayerLife.powerCurrent = 0;
-            sliderPlayerLife.UpdatePowerSlider();
-            countParalizer--;
+            sliderPlayerLife.energyPoints = 0;
+            sliderPlayerLife.UpdateEnergySliderUI();
+            remainingParalyzationCharges--;
 
-            textMessageParalyzation.SetActive(false);        
-            paralyzationBar.gameObject.SetActive(true); // Cuando se activa detiene a todos los enemigos
+            textMessageParalyzation.SetActive(false);
+            paralyzationTimerUI.gameObject.SetActive(true); // Cuando se activa detiene a todos los enemigos
             timerParalyzation = maxTimerParalyzation;
-
 
             if (paralysisCoroutine != null) StopCoroutine(paralysisCoroutine);
             paralysisCoroutine = StartCoroutine(ParalysisTimerRoutine());
@@ -271,23 +270,22 @@
             yield return null; 
         }
 
-        paralyzationBar.gameObject.SetActive(false);
+        paralyzationTimerUI.gameObject.SetActive(false);
         timerParalyzation = 0;
-        activeParalyzer = false; 
+        isParalyzationReady = false; 
         paralysisCoroutine = null;
     }
 
-
 </code></pre>
-<p>  
-    Como complemento al código anterior, implementé una variable booleana que gestiona el movimiento del enemigo
-    cuando la habilidad de paralización está activa o hay un diálogo en pantalla. <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afdc3e1e6bddec8d375cd414d7d89e9ccf8c3c57/Assets/Scripts/Enemy_Normal.cs#L100-L124" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
+   <p>  
+  Como complemento al código anterior, añadí una variable booleana que controla si el enemigo se encuentra paralizado.   
+  <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afe624dcf6f28a3eed2ee1a00b2915fddf1d53b7/Assets/Scripts/Enemy_Normal.cs#L100-L124" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
    </p> 
 
 <pre><code class="language-csharp">
     // Comprueba si la habilidad de paralización está activa
     // o si hay un diálogo en pantalla.
-    bool isStopped = player.GetComponent&lt;Ninja&gt;().paralyzationBar.gameObject.activeSelf 
+    bool isStopped = player.GetComponent<Ninja>().paralyzationTimerUI.gameObject.activeSelf 
     ||panelDialogue!=null&&panelDialogue.activeSelf;
 
     if (isStopped)
@@ -307,7 +305,7 @@
 
         if (Mathf.Abs(agent.velocity.x) > 0.1f)
         {
-            GetComponent&lt;SpriteRenderer&gt;().flipX = agent.velocity.x < 0;
+            GetComponent<SpriteRenderer>().flipX = agent.velocity.x < 0;
         }
     }
 

@@ -228,11 +228,11 @@
 <h3>Codigo - Paralizacion</h3>
 <p> Implementé una habilidad de paralización que gestiona los requisitos de activación, el consumo de energía y cargas disponibles, 
     así como su duración mediante una corrutina que actualiza visualmente el tiempo restante que dura la habilidad.
-     <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afe624dcf6f28a3eed2ee1a00b2915fddf1d53b7/Assets/Scripts/Ninja.cs#L153-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
+     <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
 </p> 
 </div>
 <pre><code class="language-csharp">
-       void ActivateParalyzation()
+    void ActivateParalyzation()
     {
         // Muestra el icono de aspa (X) cuando se agotan las cargas de la habilidad de paralización
         chargesDepletedSprite.gameObject.SetActive(remainingParalyzationCharges <= 0);
@@ -265,7 +265,8 @@
         while (timerParalyzation > 0)
         {
             timerParalyzation -= Time.deltaTime * DelayTimer;
-            paralyzationBarFilled.fillAmount = timerParalyzation / maxTimerParalyzation;
+            paralyzationTimerUI.transform.GetChild(1).GetComponent&lt;Image&gt;().fillAmount = 
+            timerParalyzation / maxTimerParalyzation;
 
             yield return null; 
         }
@@ -278,13 +279,12 @@
 
 </code></pre>
    <p>  
-    Por ejemplo en el script  <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/afe624dcf6f28a3eed2ee1a00b2915fddf1d53b7/Assets/Scripts/Enemy_Normal.cs#L100-L124" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
-    se añadio un boleano que gestiona si la habilidad de paralización está activa o hay un diálogo en pantalla, deteniendo el movimiento del enemigo mientras se cumple alguna de estas condiciones.
-   </p> 
+   Como complemento al código anterior, en el script  <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/21f5b6305060397d720ee8722206bf7308fc3bae/Assets/Scripts/Enemy_Normal.cs#L100-L123" target="_blank" rel="noopener noreferrer" class="code-link">Enemigo_Normal.cs</a>, se añadió una variable booleana que
+   comprueba si el temporizador de paralización o un diálogo están activos, deteniendo el movimiento del
+   enemigo.
 
 <pre><code class="language-csharp">
-    // Comprueba si la habilidad de paralización está activa
-    // o si hay un diálogo en pantalla.
+    // Comprueba si el enemigo esta paralizado
     bool isStopped = player.GetComponent&lt;Ninja&gt;().paralyzationTimerUI.gameObject.activeSelf 
     ||panelDialogue!=null&&panelDialogue.activeSelf;
 

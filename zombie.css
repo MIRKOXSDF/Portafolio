@@ -392,6 +392,7 @@ display: block;
 
 .resp-section {
   text-align: center;
+  padding: 0px 20px; /* más aire general */
 }
 
 .resp-section h2 {

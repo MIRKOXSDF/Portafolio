@@ -224,28 +224,72 @@
 </section>
 
 
+<section class="project-section">
+    <div class="code-block-section">
+        <h3>Código - Paralización</h3>
+
+        <p>
+            El siguiente código verifica si el jugador cuenta con los recursos necesarios
+    para activar la habilidad de paralización (energía suficiente y cargas disponibles) y utiliza
+    una corrutina para controlar su duración.
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
+        </p>
+
+<div class="code-container">
+            
+
+            <pre class="code-content"><code>
+<span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">ActivateParalyzation</span>()</span>
+<span class="line"><span class="number">2</span>{</span>
+<span class="line"><span class="number">3</span>    <span class="comment">// Muestra el icono X cuando se agotan las cargas</span></span>
+<span class="line"><span class="number">4</span>    chargesDepletedSprite.gameObject.SetActive(remainingParalyzationCharges &lt;= <span class="number-value">0</span>);</span>
+<span class="line"><span class="number">5</span></span>
+<span class="line"><span class="number">6</span>    <span class="keyword">bool</span> canActivateParalyzation = sliderPlayerLife.energyPoints &gt;= <span class="number-value">200</span> &amp;&amp;</span>
+<span class="line"><span class="number">7</span>        remainingParalyzationCharges &gt; <span class="number-value">0</span>;</span>
+<span class="line"><span class="number">8</span></span>
+<span class="line"><span class="number">9</span>    isParalyzationReady = isParalyzationReady || canActivateParalyzation;</span>
+<span class="line"><span class="number">10</span>    textMessageParalyzation.SetActive(isParalyzationReady &amp;&amp; !paralyzationTimerUI.gameObject.activeSelf);</span>
+<span class="line"><span class="number">11</span></span>
+<span class="line"><span class="number">12</span>    <span class="comment">// Presiona H para activar la habilidad</span></span>
+<span class="line"><span class="number">13</span>    <span class="keyword">if</span> (Input.GetKeyDown(KeyCode.H) &amp;&amp; isParalyzationReady)</span>
+<span class="line"><span class="number">14</span>    {</span>
+<span class="line"><span class="number">15</span>        sliderPlayerLife.energyPoints = <span class="number-value">0</span>;</span>
+<span class="line"><span class="number">16</span>        sliderPlayerLife.UpdateEnergySliderUI();</span>
+<span class="line"><span class="number">17</span>        remainingParalyzationCharges--;</span>
+<span class="line"><span class="number">18</span></span>
+<span class="line"><span class="number">19</span>        textMessageParalyzation.SetActive(<span class="keyword">false</span>);</span>
+<span class="line"><span class="number">20</span>        paralyzationTimerUI.gameObject.SetActive(<span class="keyword">true</span>);</span>
+<span class="line"><span class="number">21</span>        timerParalyzation = maxTimerParalyzation;</span>
+<span class="line"><span class="number">22</span></span>
+<span class="line"><span class="number">23</span>        <span class="keyword">if</span> (paralysisCoroutine != <span class="keyword">null</span>) StopCoroutine(paralysisCoroutine);</span>
+<span class="line"><span class="number">24</span>        paralysisCoroutine = StartCoroutine(ParalysisTimerRoutine());</span>
+<span class="line"><span class="number">25</span>    }</span>
+<span class="line"><span class="number">26</span>}</span>
+<span class="line"><span class="number">27</span></span>
+<span class="line"><span class="number">28</span><span class="comment">// Control del tiempo de paralización</span></span>
+<span class="line"><span class="number">29</span><span class="keyword">private IEnumerator</span> <span class="function">ParalysisTimerRoutine</span>()</span>
+<span class="line"><span class="number">30</span>{</span>
+<span class="line"><span class="number">31</span>    <span class="keyword">while</span> (timerParalyzation &gt; <span class="number-value">0</span>)</span>
+<span class="line"><span class="number">32</span>    {</span>
+<span class="line"><span class="number">33</span>        timerParalyzation -= Time.deltaTime * DelayTimer;</span>
+<span class="line"><span class="number">34</span>        paralyzationTimerUI.transform.GetChild(<span class="number-value">1</span>).GetComponent&lt;Image&gt;().fillAmount =</span>
+<span class="line"><span class="number">35</span>            timerParalyzation / maxTimerParalyzation;</span>
+<span class="line"><span class="number">36</span></span>
+<span class="line"><span class="number">37</span>        <span class="keyword">yield return null</span>;</span>
+<span class="line"><span class="number">38</span>    }</span>
+<span class="line"><span class="number">39</span></span>
+<span class="line"><span class="number">40</span>    paralyzationTimerUI.gameObject.SetActive(<span class="keyword">false</span>);</span>
+<span class="line"><span class="number">41</span>    timerParalyzation = <span class="number-value">0</span>;</span>
+<span class="line"><span class="number">42</span>    isParalyzationReady = <span class="keyword">false</span>;</span>
+<span class="line"><span class="number">43</span>    paralysisCoroutine = <span class="keyword">null</span>;</span>
+<span class="line"><span class="number">44</span>}</span>
+</code></pre>
+        </div>
+    </div>
+</section>
 
 
-<div class="code-editor">
-    <div class="code-content">
-        <code class="language-csharp">
-    void ActivateParalyzation()
-    {
-        // Evalúa si la habilidad pasa a estar lista
-        bool canActivateParalyzation = sliderPlayerLife.energyPoints >= 200
-        && remainingParalyzationCharges > 0;
 
-        isParalyzationReady = isParalyzationReady || canActivateParalyzation;
-
-        if (Input.GetKeyDown(KeyCode.H) && isParalyzationReady)
-        {
-           sliderPlayerLife.energyPoints = 0;
-           remainingParalyzationCharges--;
-        }
-    }
-    </code>
-  </div>
-</div>
 
 
 
@@ -262,26 +306,7 @@
     </div>
 </section>
 
-<script>
 
-document.querySelectorAll('.code-content code').forEach(code => {
-    const lines = code.textContent.replace(/\n$/, '').split('\n');
-
-    code.innerHTML = '';
-
-    lines.forEach(line => {
-        const span = document.createElement('span');
-        span.className = 'code-line';
-
-        span.textContent = line || ' ';
-
-        code.appendChild(span);
-    });
-});
-
-
-
-</script>
 
 <script>
 

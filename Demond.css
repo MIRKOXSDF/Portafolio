@@ -345,80 +345,105 @@ h1, h2, h3, h4
     letter-spacing: 1px;
 }
 
-/* ---------------- CODIGO ESTILO PORTFOLIO ---------------- */ 
+
 .code-container {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d1117;
+    border: 1px solid #30363d;
+}
+
+.code-header {
     display: flex;
-    margin-top: -20px;
-
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-}
-
-.code-container .code-block {
-    width: 100%;
-    margin-top: 40px;
-
-    max-width: 500px; /* opcional para que no sea gigante */
-}
-
-/* CONTENEDOR DEL CODIGO */
-.code-block {
-    width: 100%;
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-/* TITULOS Y DESCRIPCIONES */
-.resp-title {
-    margin-bottom: 15px;
-}
-
-
-.code-editor {
-    width: 100%;
-    background: #1e1f20;
-    border-radius: 8px;
-    overflow: hidden;
-    margin: 15px 0 25px;
+    justify-content: space-between;
+    padding: 13px 20px;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    color: #9da7b3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
 }
 
 .code-content {
-    display: block;
-    max-height: 550px;
-    overflow: auto;
-    padding: 12px 15px;
+    margin: 0;
+    padding: 20px 0;
+    overflow-x: auto;
+    color: #e6edf3;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    tab-size: 4;
 }
 
 .code-content code {
     display: block;
-    counter-reset: line;
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #d4d4d4;
+    min-width: max-content;
+}
+
+.line {
+    display: flex;
+    min-height: 23px;
+    padding-right: 25px;
     white-space: pre;
-    tab-size: 4;
 }
 
-.code-content code .code-line {
-    display: block;
-    min-height: 1.6em;
-}
-
-.code-content code .code-line::before {
-    counter-increment: line;
-    content: counter(line);
+.number {
     display: inline-block;
-    width: 35px;
+    width: 55px;
+    flex-shrink: 0;
     margin-right: 18px;
-    padding-right: 12px;
+    padding-right: 15px;
     text-align: right;
-    color: #858585;
-    border-right: 1px solid #444;
+    color: #6e7681;
+    border-right: 1px solid #30363d;
     user-select: none;
 }
 
+.keyword {
+    color: #ff7b72;
+}
+
+.function {
+    color: #d2a8ff;
+}
+
+.comment {
+    color: #8b949e;
+}
+
+.number-value {
+    color: #79c0ff;
+}
+
+.line:hover {
+    background: #161b22;
+}
+
+.code-content::-webkit-scrollbar {
+    height: 8px;
+}
+
+.code-content::-webkit-scrollbar-thumb {
+    background: #484f58;
+    border-radius: 10px;
+}
+
+
+
+
+
+/* SECCION DE RESP */
+.resp-section {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.resp-section h2 {
+    font-size: 28px;
+    color: hwb(166 62% 17%);
+    margin-bottom: 40px;
+}
 
 
 /* GRID */

@@ -358,7 +358,7 @@ h1, h2, h3, h4
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 0 4px 0; 
+    padding: 8px 0 6px 0; 
     background: #6b5553;          /* cámbialo por el color de tu web */
     color: #f1e9e8;
     font-family: Arial, sans-serif;
@@ -372,7 +372,7 @@ h1, h2, h3, h4
     color: #d4d4d4;
     font-family: Consolas, "Courier New", monospace;
     font-size: 12.5px;
-    line-height: 1;            /* esto junta las líneas */
+    line-height: 1.2;            /* esto junta las líneas */
     tab-size: 4;
 }
 

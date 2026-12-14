@@ -348,85 +348,83 @@ h1, h2, h3, h4
 
 .code-container {
     margin-top: 20px;
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
-    background: #0d1117;
-    border: 1px solid #30363d;
+    background: #1e1e1e;
 }
 
+/* Cabecera con título */
 .code-header {
     display: flex;
-    justify-content: space-between;
-    padding: 13px 20px;
-    background: #161b22;
-    border-bottom: 1px solid #30363d;
-    color: #9da7b3;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    background: #6b5553;          /* cámbialo por el color de tu web */
+    color: #f1e9e8;
     font-family: Arial, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .code-content {
     margin: 0;
-    padding: 20px 0;
+    padding: 8px 0;
     overflow-x: auto;
-    color: #e6edf3;
+    color: #d4d4d4;
     font-family: Consolas, "Courier New", monospace;
-    font-size: 13px;
-    line-height: 1;
+    font-size: 12.5px;
+    line-height: 1.45;            /* esto junta las líneas */
     tab-size: 4;
 }
 
 .code-content code {
     display: block;
     min-width: max-content;
+    white-space: normal;          /* ignora los saltos de línea del HTML */
 }
 
 .line {
-    display: flex;
-    min-height: 23px;
-    padding-right: 25px;
-    white-space: pre;
+    display: block;
+    white-space: pre;             /* respeta la indentación de cada línea */
+    padding-right: 20px;
 }
 
+/* Numeración: "1." gris, sin línea divisoria */
 .number {
     display: inline-block;
-    width: 55px;
-    flex-shrink: 0;
-    margin-right: 18px;
-    padding-right: 15px;
+    width: 38px;
+    margin-right: 14px;
     text-align: right;
-    color: #6e7681;
-    border-right: 1px solid #30363d;
+    color: #8b8b8b;
     user-select: none;
 }
 
-.keyword {
-    color: #ff7b72;
+.number::after {
+    content: ".";
 }
 
-.function {
-    color: #d2a8ff;
-}
-
-.comment {
-    color: #8b949e;
-}
-
-.number-value {
-    color: #79c0ff;
-}
+/* Colores de sintaxis */
+.keyword      { color: #7fa6d6; }
+.function     { color: #8ab4f8; }
+.comment      { color: #8b8b8b; }
+.number-value { color: #e8a23c; }
 
 .line:hover {
-    background: #161b22;
+    background: #262626;
 }
 
+/* Scrollbar horizontal */
 .code-content::-webkit-scrollbar {
-    height: 8px;
+    height: 14px;
+}
+
+.code-content::-webkit-scrollbar-track {
+    background: #2a2a2a;
 }
 
 .code-content::-webkit-scrollbar-thumb {
-    background: #484f58;
-    border-radius: 10px;
+    background: #c9c9c9;
+    border-radius: 7px;
+    border: 3px solid #2a2a2a;
 }
 
 

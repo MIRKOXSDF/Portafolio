@@ -398,6 +398,7 @@ h1, h2, h3, h4
     user-select: none;
 }
 
+
 .number::after {
     content: ".";
 }
@@ -427,7 +428,9 @@ h1, h2, h3, h4
     border: 3px solid #2a2a2a;
 }
 
-
+.code-block-section h3 {
+    color: #9fd3c7;   
+}
 
 
 

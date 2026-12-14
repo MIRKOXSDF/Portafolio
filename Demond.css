@@ -374,71 +374,51 @@ h1, h2, h3, h4
     margin-bottom: 15px;
 }
 
-/* BLOQUES DE CODIGO */
-.code-block pre {
-    margin: 0 0 25px 0 !important;
-    padding: 12px 15px !important;
 
-    background: #1e1f20 !important;
-    border: none !important;
+.code-editor {
+    width: 100%;
+    background: #1e1f20;
     border-radius: 8px;
-
-    overflow-x: auto;
-    font-size: 13px;
-    line-height: 1.6;
-    box-shadow: none !important;
+    overflow: hidden;
+    margin: 15px 0 25px;
 }
 
-/* TEXTO DEL CODIGO */
-.code-block pre code {
+.code-content {
+    display: block;
+    max-height: 550px;
+    overflow: auto;
+    padding: 12px 15px;
+}
+
+.code-content code {
+    display: block;
+    counter-reset: line;
     font-family: Consolas, monospace;
     font-size: 13px;
     line-height: 1.6;
+    color: #d4d4d4;
     white-space: pre;
+    tab-size: 4;
 }
 
-/* NUMERACION DE LINEAS */
-.code-block .line-numbers-rows {
-    border-right: 1px solid #444 !important;
+.code-content code .code-line {
+    display: block;
+    min-height: 1.6em;
 }
 
-.code-block .line-numbers-rows > span:before {
-    color: #888 !important;
+.code-content code .code-line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 35px;
+    margin-right: 18px;
+    padding-right: 12px;
+    text-align: right;
+    color: #858585;
+    border-right: 1px solid #444;
+    user-select: none;
 }
 
-/* FONDO DEL AREA DE NUMERACION */
-.code-block pre.line-numbers {
-    padding-left: 4.5em !important;
-}
-
-/* DESCRIPCION */
-.code-block p {
-    line-height: 1.7;
-    margin-bottom: 18px;
-}
-
-/* ENLACES A GITHUB */
-.code-link {
-    color: #9fd3c7;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.code-link:hover {
-    text-decoration: underline;
-}
-
-/* SECCION DE RESP */
-.resp-section {
-    text-align: center;
-    padding: 50px 20px;
-}
-
-.resp-section h2 {
-    font-size: 28px;
-    color: #9fd3c7;
-    margin-bottom: 40px;
-}
 
 
 /* GRID */

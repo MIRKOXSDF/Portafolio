@@ -372,7 +372,7 @@ h1, h2, h3, h4
     color: #d4d4d4;
     font-family: Consolas, "Courier New", monospace;
     font-size: 12.5px;
-    line-height: 1.2;            /* esto junta las líneas */
+    line-height: 1.4;            /* esto junta las líneas */
     tab-size: 4;
 }
 
@@ -426,9 +426,7 @@ h1, h2, h3, h4
     border-radius: 7px;
     border: 3px solid #2a2a2a;
 }
-.code-block-section {
 
-}
 
 
 
@@ -509,7 +507,7 @@ h1, h2, h3, h4
 .project-info p,
 .resp-card p {
   font-size: 14px;
-  line-height: 1.2;
+  line-height: 1.4;
   color: #969696;
   margin-bottom: 15px;
 }

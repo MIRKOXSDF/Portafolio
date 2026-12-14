@@ -226,9 +226,9 @@
 <div class="code-block">
 <div class="resp-title"  id="paralizacion" >
 <h3>Codigo - Paralizacion</h3>
-<p> Implementé una habilidad de paralización que gestiona los requisitos de activación, el consumo de energía y cargas disponibles, 
-    así como su duración mediante una corrutina que actualiza visualmente el tiempo restante que dura la habilidad.
-     <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
+<p> El siguiente codigo verifica si los recursos estan disponibles 
+    para su activación y utiliza una corrutina para controlar el tiempo que dura la habilidad.
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
 </p> 
 </div>
 <pre><code class="language-csharp">
@@ -278,11 +278,13 @@
     }
 
 </code></pre>
-   <p>  
-   Como complemento al código anterior, en el script  <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/21f5b6305060397d720ee8722206bf7308fc3bae/Assets/Scripts/Enemy_Normal.cs#L100-L123" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>, se añadió una variable booleana que
-   comprueba si el temporizador de paralización o un diálogo están activos, deteniendo el movimiento del
-   enemigo.
-
+    <p>  
+    Para detener a los enemigos, utilicé una condición booleana que comprueba si la habilidad de paralización 
+    está activa o si hay un diálogo en pantalla. Cuando se cumple alguna de estas condiciones, se detiene el
+     movimiento del enemigo y su animación, como se muestra en el siguiente código del Demonio Normal.
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/21f5b6305060397d720ee8722206bf7308fc3bae/Assets/Scripts/Enemy_Normal.cs#L100-L123" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
+    </p>  
+   
 <pre><code class="language-csharp">
     // Comprueba si el enemigo esta paralizado
     bool isStopped = player.GetComponent&lt;Ninja&gt;().paralyzationTimerUI.gameObject.activeSelf 
@@ -290,11 +292,12 @@
 
     if (isStopped)
     {
+        // Movimiento desactivado
         agent.enabled = false;           
         animator?.SetFloat("runEnemyBas", 0);
     }
     else
-    {
+    {   // Movimiento activo
         agent.enabled = true;
 
         if (!agent.pathPending && agent.remainingDistance <= 0.2f)

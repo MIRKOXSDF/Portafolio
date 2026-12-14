@@ -226,7 +226,7 @@
 
 <section class="project-section">
     <div class="code-block-section">
-        <h3>Código - Paralización</h3>
+        <h3>FRAGMENTO DE CÓDIGO - Paralización</h3>
 
         <p>
             El siguiente código verifica si el jugador cuenta con los recursos necesarios
@@ -234,11 +234,6 @@
             una corrutina para controlar su duración.
             <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
         </p>
-
-        <div class="code-container">
-            <div class="code-header">
-                <span>&lt;/&gt; FRAGMENTO DE CÓDIGO - Paralización</span>
-            </div>
 
             <pre class="code-content"><code>
 <span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">ActivateParalyzation</span>()</span>
@@ -286,8 +281,44 @@
 <span class="line"><span class="number">43</span>    paralysisCoroutine = <span class="keyword">null</span>;</span>
 <span class="line"><span class="number">44</span>}</span>
 </code></pre>
-        </div>
-    </div>
+  
+
+
+
+<p>
+    Como complemento, para detener a los enemigos, utilicé una condición booleana que comprueba si la habilidad
+    de paralización está activa o si hay un diálogo en pantalla. Cuando se cumple alguna de estas condiciones,
+    se detiene el movimiento, como se muestra en el siguiente código de uno de los enemigos.
+    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/21f5b6305060397d720ee8722206bf7308fc3bae/Assets/Scripts/Enemy_Normal.cs#L100-L123" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
+</p>
+
+   <pre class="code-content"><code><span class="line"><span class="number">1</span><span class="comment">// Comprueba si el enemigo esta paralizado</span></span>
+<span class="line"><span class="number">2</span><span class="keyword">bool</span> isStopped = player.GetComponent&lt;Ninja&gt;().paralyzationTimerUI.gameObject.activeSelf</span>
+<span class="line"><span class="number">3</span>    || panelDialogue != <span class="keyword">null</span> &amp;&amp; panelDialogue.activeSelf;</span>
+<span class="line"><span class="number">4</span></span>
+<span class="line"><span class="number">5</span><span class="keyword">if</span> (isStopped)</span>
+<span class="line"><span class="number">6</span>{</span>
+<span class="line"><span class="number">7</span>    <span class="comment">// Movimiento desactivado</span></span>
+<span class="line"><span class="number">8</span>    agent.enabled = <span class="keyword">false</span>;</span>
+<span class="line"><span class="number">9</span>    animator?.SetFloat(<span class="string">"runEnemyBas"</span>, <span class="number-value">0</span>);</span>
+<span class="line"><span class="number">10</span>}</span>
+<span class="line"><span class="number">11</span><span class="keyword">else</span></span>
+<span class="line"><span class="number">12</span>{</span>
+<span class="line"><span class="number">13</span>    <span class="comment">// Movimiento activo</span></span>
+<span class="line"><span class="number">14</span>    agent.enabled = <span class="keyword">true</span>;</span>
+<span class="line"><span class="number">15</span></span>
+<span class="line"><span class="number">16</span>    <span class="keyword">if</span> (!agent.pathPending &amp;&amp; agent.remainingDistance &lt;= <span class="number-value">0.2f</span>)</span>
+<span class="line"><span class="number">17</span>    {</span>
+<span class="line"><span class="number">18</span>        <span class="function">GoToRandomPoint</span>();</span>
+<span class="line"><span class="number">19</span>    }</span>
+<span class="line"><span class="number">20</span>    <span class="function">PlayerDetection</span>();</span>
+<span class="line"><span class="number">21</span></span>
+<span class="line"><span class="number">22</span>    <span class="keyword">if</span> (Mathf.Abs(agent.velocity.x) &gt; <span class="number-value">0.1f</span>)</span>
+<span class="line"><span class="number">23</span>    {</span>
+<span class="line"><span class="number">24</span>        GetComponent&lt;SpriteRenderer&gt;().flipX = agent.velocity.x &lt; <span class="number-value">0</span>;</span>
+<span class="line"><span class="number">25</span>    }</span>
+<span class="line"><span class="number">26</span>}</span></code></pre>
+      </div>
 </section>
 
 

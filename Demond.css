@@ -362,49 +362,85 @@ h1, h2, h3, h4
     max-width: 500px; /* opcional para que no sea gigante */
 }
 
+/* CONTENEDOR DEL CODIGO */
+.code-block {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
 
+/* TITULOS Y DESCRIPCIONES */
+.resp-title {
+    margin-bottom: 15px;
+}
 
-/* Contenedor general */ 
-.code-block { 
-border-radius: 16px;
-overflow: hidden;
-} 
+/* BLOQUES DE CODIGO */
 .code-block pre {
-margin: 0;
-padding: 30px;
-overflow-x: auto;
-background: #0d1117;
-border: 1px solid #9fd3c7; /* ahora el borde está solo en el recuadro */
-border-radius: 12px;
-}
-/* Código */ 
-.code-block pre { 
-margin: 0; 
-padding: 30px; 
-overflow-x: auto; 
-background: #0e0e0e; 
-}
-.code-block code { 
-font-family: "Courier New", monospace; 
-font-size: 15px; 
-line-height: 1.7; 
-white-space: normal; 
-display: block; 
+    margin: 0 0 25px 0 !important;
+    padding: 12px 15px !important;
+
+    background: #1e1f20 !important;
+    border: none !important;
+    border-radius: 8px;
+
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    box-shadow: none !important;
 }
 
+/* TEXTO DEL CODIGO */
+.code-block pre code {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre;
+}
 
+/* NUMERACION DE LINEAS */
+.code-block .line-numbers-rows {
+    border-right: 1px solid #444 !important;
+}
 
+.code-block .line-numbers-rows > span:before {
+    color: #888 !important;
+}
+
+/* FONDO DEL AREA DE NUMERACION */
+.code-block pre.line-numbers {
+    padding-left: 4.5em !important;
+}
+
+/* DESCRIPCION */
+.code-block p {
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* ENLACES A GITHUB */
+.code-link {
+    color: #9fd3c7;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.code-link:hover {
+    text-decoration: underline;
+}
+
+/* SECCION DE RESP */
 .resp-section {
-  text-align: center;
-  padding: 50px 20px; /* más aire general */
+    text-align: center;
+    padding: 50px 20px;
 }
 
 .resp-section h2 {
-  font-size: 28px;
-  color:  #9fd3c7;
-  margin-bottom: 40px;
-
+    font-size: 28px;
+    color: #9fd3c7;
+    margin-bottom: 40px;
 }
+
+
 /* GRID */
 .resp-grid {
   display: grid;

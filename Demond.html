@@ -127,56 +127,24 @@
      habilidad. Además, integré partículas e iluminación para ambientar los escenarios. A continuación, 
      te presento los sistemas principales que estructuran la jugabilidad:
 
-   </p></div>
-
-
- <div class="resp-grid">
-
-    <div class="resp-card">
-      <div class="resp-header">
-        <i class="fas fa-running icon"></i>
-        <h3>Sistema de Player</h3>
-      </div>
+   </p>
+  <ul>
+      <li>Programación del movimiento del jugador y sistema de disparo de proyectiles (shuriken).</li>
+      <li>Implementación de IA de patrullaje aleatorio y persecución (uso de Navmesh).</li>
+      <li>
+        Desarrollo de comportamientos diferenciados por tipo de enemigo:
         <ul>
-             <li><p>Desarrollo del movimiento del jugador. </p></li> 
-             <li><p>Implementación de sistema de disparo (shuriken).</p></li> 
-        </ul> 
-    </div>
+          <li>Demonio normal: persecución directa al jugador.</li>
+          <li>Demonio volador: ataque a distancia.</li>
+          <li>Demonio bomba: detonación al colisionar.</li>
+        </ul>
+      </li>
+      <li>Desarrollo de la interfaz de usuario (UI) dinámica: barra de vida, barra de durabilidad del escudo 
+        (disminuye con cada uso) y barra de energía para la paralización (se recarga al derrotar enemigos).</li>
 
-
-
-
-   <div class="resp-card">
-      <div class="resp-header">
-        <i class="fas fa-skull icon"></i>
-        <h3>Sistema de Enemigos </h3>
-      </div>
-          <ul>
-             <li><p>Implementación del movimiento aleatorio y persecución mediante Pathfinding.</p></li> 
-             <li><p>Comportamientos diferenciados por tipo de enemigo :</p></li> 
-             <li class="sub-item"><p>Demonio normal<span class="arrow">→</span> Persigue al jugador.</p></li> 
-             <li class="sub-item"><p>Demonio volador<span class="arrow">→</span> Ataque a distancia.</p></li> 
-             <li class="sub-item"><p>Demonio bomba<span class="arrow">→</span> Al colisionar explota.</p></li> 
-          </ul>
-   
-   </div>
-
-
-
-   <div class="resp-card">
-      <div class="resp-header">
-        <i class="fas fa-coins icon"></i>
-        <h3>Sistema de Item / Habilidad</h3>
-      </div>
-         <ul>
-             <li><p>Implementación de un ítem y un habilidad con diferentes funciones dentro del gameplay :</p></li>  
-              <li class="sub-item"><p>Item Escudo<span class="arrow">→</span>  Protección contra daño.</p></li> 
-             <li class="sub-item"><p>Habilidad Paralización<span class="arrow">→</span> Detiene acciones enemigas.</p></li>
-             
-         </ul>
-    </div>
- </div>
-
+      <li>Integración de partículas e iluminación para dar ambientación a los escenarios.</li>
+    </ul>
+</div>
 
 
 </section>
@@ -321,25 +289,6 @@
 <span class="line"><span class="number">26</span>}</span></code></pre>
       </div>
 </section>
-
-
-
-
-
-
-
-<section class="project-content-Meele">
-<div class="project-section">
-      <h2>Lo que aprendí</h2>
-      <p>
-     En este proyecto amplié mis conocimientos en la programación de mecánicas de gameplay y tuve mi
-      primer acercamiento al uso de partículas e iluminación, que utilicé para mejorar los efectos
-      visuales y la ambientación del juego.
-     </p>
-   
-    </div>
-</section>
-
 
 
 <script>

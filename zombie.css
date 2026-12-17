@@ -214,11 +214,14 @@ h1, h2, h3, h4
     color: #9fd3c7;
 }
 
+.project-section li{
+    font-size: 14px;
 
+
+}
 .project-section ul {
     padding-left: 20px;
 }
-
 
 
 

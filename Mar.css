@@ -219,7 +219,11 @@ h1, h2, h3, h4
     color: #9fd3c7;
 }
 
+.project-section li{
+    font-size: 14px;
 
+
+}
 .project-section ul {
     padding-left: 20px;
 }
@@ -464,9 +468,9 @@ display: block;
 .project-info p,
 .resp-card p {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.4;
   color: #969696;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 /* TAGS */

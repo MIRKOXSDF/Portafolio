@@ -209,6 +209,7 @@ h1, h2, h3, h4
 }
 
 
+
 .resp-card h3,
 .resp-card li,
 .resp-title h3,
@@ -354,66 +355,109 @@ h1, h2, h3, h4
     letter-spacing: 1px;
 }
 
-/* ---------------- CODIGO ESTILO PORTFOLIO ---------------- */ 
 .code-container {
+    margin-top: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1e1e1e;
+}
+
+/* Cabecera con título */
+.code-header {
     display: flex;
-    margin-top: -20px;
-
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0 6px 0; 
+    background: #6b5553;          /* cámbialo por el color de tu web */
+    color: #f1e9e8;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
 }
 
-.code-container .code-block {
-    width: 100%;
-    margin-top: 40px;
+.code-content {
+    margin: 0;
+    padding: 8px 0;
+    overflow-x: auto;
+    color: #d4d4d4;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px;
+    line-height: 1.4;            /* esto junta las líneas */
+    tab-size: 4;
+    margin-bottom: 19px;
+}
 
-    max-width: 700px; /* opcional para que no sea gigante */
+.code-content code {
+    display: block;
+    min-width: max-content;
+    white-space: normal;          /* ignora los saltos de línea del HTML */
+}
+
+.line {
+    display: block;
+    white-space: pre;             /* respeta la indentación de cada línea */
+    padding-right: 20px;
+}
+
+/* Numeración: "1." gris, sin línea divisoria */
+.number {
+    display: inline-block;
+    width: 38px;
+    margin-right: 14px;
+    text-align: right;
+    color: #8b8b8b;
+    user-select: none;
+}
+
+
+.number::after {
+    content: ".";
+}
+
+/* Colores de sintaxis */
+.keyword      { color: #7fa6d6; }
+.function     { color: #8ab4f8; }
+.comment      { color: #8b8b8b; }
+.number-value { color: #e8a23c; }
+
+.line:hover {
+    background: #3b3b3b;
+}
+
+/* Scrollbar horizontal */
+.code-content::-webkit-scrollbar {
+    height: 14px;
+}
+
+.code-content::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.code-content::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 7px;
+    border: 3px solid #2a2a2a;
+}
+
+.code-block-section h3 {
+    color: #9fd3c7;   
+    margin-bottom: 10px;
 }
 
 
 
-/* Contenedor general */ 
-.code-block { 
-border-radius: 16px;
-overflow: hidden;
-} 
-.code-block pre {
-margin: 0;
-padding: 30px;
-overflow-x: auto;
-background: #0d1117;
-border: 1px solid #9fd3c7; /* ahora el borde está solo en el recuadro */
-border-radius: 12px;
-}
-/* Código */ 
-.code-block pre { 
-margin: 0; 
-padding: 30px; 
-overflow-x: auto; 
-background: #0e0e0e; 
-}
-.code-block code { 
-font-family: "Courier New", monospace; 
-font-size: 15px; 
-line-height: 1.7; 
-white-space: normal; 
-display: block; 
-}
 
-
-
+/* SECCION DE RESP */
 .resp-section {
-  text-align: center;
-  padding: 5px 20px; /* más aire general */
+    text-align: center;
+    padding: 50px 20px;
 }
 
 .resp-section h2 {
-  font-size: 28px;
-  color:  #9fd3c7;
-  margin-bottom: 40px;
-
+    font-size: 28px;
+    color: hwb(166 62% 17%);
+    margin-bottom: 40px;
 }
+
 /* GRID */
 .resp-grid {
   display: grid;
@@ -476,9 +520,9 @@ display: block;
 .project-info p,
 .resp-card p {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.4;
   color: #969696;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 /* TAGS */

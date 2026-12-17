@@ -156,11 +156,7 @@
                          vigilando todo a su alrededor.
                     </p>
                     
-                       <div class="header-right" > 
-                       <a class="link-card" href="#vigilancia"> 
-                         <span>Ver Codigo</span> 
-                       </a> 
-                     </div>
+                    
                 </div>
             
         </div>
@@ -178,125 +174,107 @@
 
                        
                  
-                     <div class="header-right"> 
-                       <a class="link-card"  href="#persecucion"> 
-                         <span>Ver Codigo</span> 
-                       </a> 
-                     </div>
-
-                
-                    
+                               
                 </div>
              
         </div>
     </div>
 </section>
 
+<section class="project-section">
+    <div class="code-block-section">
+        <h3>FRAGMENTO DE CÓDIGO - Vigilancia</h3>
 
-<section class="project-content" >
-<div class="project-section">
-<div class="code-block">
-<div class="resp-title" id="vigilancia">
-<h3 >Codigo - Vigilancia</h3>
-<p>Implementé un sistema que hace rotar al enemigo durante un tiempo determinado y luego lo detiene 
-    por unos segundos, repitiendo este ciclo para simular que vigila su entorno. 
-</p>
-</div>
+        <p>
+            Implementé un sistema que hace rotar al enemigo durante un tiempo determinado y luego lo detiene 
+            por unos segundos, repitiendo este ciclo para simular que vigila su entorno. 
+        </p>
 
-<pre><code class="language-csharp">
-    void flipMove()
-    {
-        if (rotating)
-        {
-            //rotacion del EnemyCat
-            transform.rotation *= Quaternion.Euler(0f, (transform.rotation.y + rotationEnemy) 
-            * Time.deltaTime, 0f);
-
-            rotationTimer += Time.deltaTime;
-
-            // Si el temporizador alcanza la duracion deseada, detener la rotacion
-            if (rotationTimer >= rotationMaxTimer)
-            {
-                rotationTimer = 0f;
-                rotating = false;
-            }
-        }
-        else
-        {
-           //detener la rotacion
-            rotationTimer += Time.deltaTime;
-
-            // Si el temporizador alcanza 2 segundos, reinicia la rotacion
-            if (rotationTimer >= rotationMaxTimer-1)
-            {
-                rotating = true;
-                rotationTimer = 0f;
-            }
-        }
-    }
+         <pre class="code-content"><code>
+<span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">flipMove</span>()</span>
+<span class="line"><span class="number">2</span>{</span>
+<span class="line"><span class="number">3</span>    <span class="keyword">if</span> (rotating)</span>
+<span class="line"><span class="number">4</span>    {</span>
+<span class="line"><span class="number">5</span>        <span class="comment">// Rotación del EnemyCat</span></span>
+<span class="line"><span class="number">6</span>        transform.rotation *= Quaternion.Euler(<span class="number-value">0f</span>, (transform.rotation.y + rotationEnemy)</span>
+<span class="line"><span class="number">7</span>            * Time.deltaTime, <span class="number-value">0f</span>);</span>
+<span class="line"><span class="number">8</span></span>
+<span class="line"><span class="number">9</span>        rotationTimer += Time.deltaTime;</span>
+<span class="line"><span class="number">10</span></span>
+<span class="line"><span class="number">11</span>        <span class="comment">// Detiene la rotación al alcanzar el tiempo establecido</span></span>
+<span class="line"><span class="number">12</span>        <span class="keyword">if</span> (rotationTimer &gt;= rotationMaxTimer)</span>
+<span class="line"><span class="number">13</span>        {</span>
+<span class="line"><span class="number">14</span>            rotationTimer = <span class="number-value">0f</span>;</span>
+<span class="line"><span class="number">15</span>            rotating = <span class="keyword">false</span>;</span>
+<span class="line"><span class="number">16</span>        }</span>
+<span class="line"><span class="number">17</span>    }</span>
+<span class="line"><span class="number">18</span>    <span class="keyword">else</span></span>
+<span class="line"><span class="number">19</span>    {</span>
+<span class="line"><span class="number">20</span>        <span class="comment">// Detiene la rotación</span></span>
+<span class="line"><span class="number">21</span>        rotationTimer += Time.deltaTime;</span>
+<span class="line"><span class="number">22</span></span>
+<span class="line"><span class="number">23</span>        <span class="comment">// Reinicia la rotación después del tiempo de pausa</span></span>
+<span class="line"><span class="number">24</span>        <span class="keyword">if</span> (rotationTimer &gt;= rotationMaxTimer - <span class="number-value">1</span>)</span>
+<span class="line"><span class="number">25</span>        {</span>
+<span class="line"><span class="number">26</span>            rotating = <span class="keyword">true</span>;</span>
+<span class="line"><span class="number">27</span>            rotationTimer = <span class="number-value">0f</span>;</span>
+<span class="line"><span class="number">28</span>        }</span>
+<span class="line"><span class="number">29</span>    }</span>
+<span class="line"><span class="number">30</span>}</span>
 </code></pre>
 </div>
-</div>
 
+<div class="code-block-section">
+        <h3>FRAGMENTO DE CÓDIGO - Detección</h3>
 
+        <p>
+          Como complemento añadí un cono de visión que comprueba el ángulo y
+          la distancia entre el enemigo y el jugador. Además, utilicé un Raycast para comprobar si
+         existen obstáculos que bloqueen la visión del enemigo hacia el jugador.
+        </p>
 
-
-<section class="project-content" >
-<div class="project-section">
-<div class="code-block">
-<div class="resp-title" id="persecucion">
-<h3 >Codigo - Detección</h3>
-   <p>Como complemento añadí un cono de visión que comprueba el ángulo y
-    la distancia entre el enemigo y el jugador. Además, utilicé un Raycast para comprobar si
-    existen obstáculos que bloqueen la visión del enemigo hacia el jugador.
- <a href="https://github.com/Said-Albujar/5to-Ciclo/blob/73d0f8a0878ae824fdd82563445ef6d280c86502/Assets/Scripts/Enemy/CatEnemy.cs#L109-L171" target="_blank" rel="noopener noreferrer" class="code-link">CatEnemy.cs</a>    </p>
-                    
-</div>
-
-<pre><code class="language-csharp">
-    
-    void FieldOfViewCheck()
-    {
-         Vector3 player = new Vector3(
-            playerPosition.transform.position.x,
-            playerPosition.transform.position.y + 1f,
-            playerPosition.transform.position.z
-        );
-
-        // Dirección desde los ojos del enemigo hacia el jugador
-        Vector3 posPlayer = player - eyes.position;
-
-        // Distancia entre los ojos del enemigo y jugador
-        float distanceToTarget = Vector3.Distance(eyes.position, 
-        playerPosition.transform.position);
-
-        Debug.DrawRay(eyes.position, posPlayer);
-
-        // Verifica si el jugador está dentro del ángulo de visión
-        // Angle=80 , radius=40
-        if (Vector3.Angle(transform.forward, posPlayer) < angle / 2
-         && distanceToTarget < radius)
-        {
-            // Verifica que NO haya obstáculos entre el enemigo y el jugador
-            if (!Physics.Raycast(eyes.position, posPlayer, distanceToTarget,
-              obstructionMask))
-            {
-                timer = 0;
-                canSeePlayer = true;
-                enemyAudioManager.DetecPlayer();
-            }
-        }
-    }
-
-
+        <pre class="code-content"><code>
+<span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">FieldOfViewCheck</span>()</span>
+<span class="line"><span class="number">2</span>{</span>
+<span class="line"><span class="number">3</span>    Vector3 player = <span class="keyword">new</span> Vector3(</span>
+<span class="line"><span class="number">4</span>        playerPosition.transform.position.x,</span>
+<span class="line"><span class="number">5</span>        playerPosition.transform.position.y + <span class="number-value">1f</span>,</span>
+<span class="line"><span class="number">6</span>        playerPosition.transform.position.z</span>
+<span class="line"><span class="number">7</span>    );</span>
+<span class="line"><span class="number">8</span></span>
+<span class="line"><span class="number">9</span>    <span class="comment">// Dirección desde los ojos del enemigo hacia el jugador</span></span>
+<span class="line"><span class="number">10</span>    Vector3 posPlayer = player - eyes.position;</span>
+<span class="line"><span class="number">11</span></span>
+<span class="line"><span class="number">12</span>    <span class="comment">// Distancia entre los ojos del enemigo y el jugador</span></span>
+<span class="line"><span class="number">13</span>    <span class="keyword">float</span> distanceToTarget = Vector3.Distance(eyes.position,</span>
+<span class="line"><span class="number">14</span>        playerPosition.transform.position);</span>
+<span class="line"><span class="number">15</span></span>
+<span class="line"><span class="number">16</span>    Debug.DrawRay(eyes.position, posPlayer);</span>
+<span class="line"><span class="number">17</span></span>
+<span class="line"><span class="number">18</span>    <span class="comment">// Verifica si el jugador está dentro del ángulo de visión</span></span>
+<span class="line"><span class="number">19</span>    <span class="comment">// Angle = 80, radius = 40</span></span>
+<span class="line"><span class="number">20</span>    <span class="keyword">if</span> (Vector3.Angle(transform.forward, posPlayer) &lt; angle / <span class="number-value">2</span></span>
+<span class="line"><span class="number">21</span>        &amp;&amp; distanceToTarget &lt; radius)</span>
+<span class="line"><span class="number">22</span>    {</span>
+<span class="line"><span class="number">23</span>        <span class="comment">// Verifica que NO haya obstáculos entre el enemigo y el jugador</span></span>
+<span class="line"><span class="number">24</span>        <span class="keyword">if</span> (!Physics.Raycast(eyes.position, posPlayer, distanceToTarget,</span>
+<span class="line"><span class="number">25</span>            obstructionMask))</span>
+<span class="line"><span class="number">26</span>        {</span>
+<span class="line"><span class="number">27</span>            timer = <span class="number-value">0</span>;</span>
+<span class="line"><span class="number">28</span>            canSeePlayer = <span class="keyword">true</span>;</span>
+<span class="line"><span class="number">29</span>            enemyAudioManager.DetecPlayer();</span>
+<span class="line"><span class="number">30</span>        }</span>
+<span class="line"><span class="number">31</span>    }</span>
+<span class="line"><span class="number">32</span>}</span>
 </code></pre>
 
+
+
 </div>
-</div>
 
 
 
-</section> 
+
 
 </section> 
 

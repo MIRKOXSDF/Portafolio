@@ -126,28 +126,28 @@
     <h2>Lo que realicé</h2>
  
     <p>  
-     Durante el desarrollo, tuve a mi cargo la implementación de los siguientes sistemas:
+     Durante el desarrollo, tuve a mi cargo la implementación de los siguientes sistemas<span class="colon">:</span>
    </p>
 
   <ul>
-      <li><p>Sistema del jugador: movimiento y disparo de proyectiles (4 direcciones).</p></li>
-      <li><p>Inteligencia artificial (IA): implementación de comportamientos de patrullaje aleatorio 
-        y persecución mediante NavMesh.</p></li>
-      <li><p>Implementación de tres tipos de enemigos:</p></li>
+      <li><p>Sistema del jugador: movimiento y disparo de proyectiles (4 direcciones)<span class="colon">.</span></p></li>
+      <li><p>Inteligencia artificial (IA)<span class="colon">:</span> implementación de comportamientos de patrullaje aleatorio 
+        y persecución mediante NavMesh<span class="colon">.</span></p></li>
+      <li><p>Implementación de tres tipos de enemigos<span class="colon">:</span></p></li>
         <ul>
-          <li><p>Demonio normal: persecución directa al jugador.</p></li>
-          <li><p>Demonio volador: ataque a distancia.</p></li>
-          <li><p>Demonio bomba: detonación al colisionar.</p></li>
+          <li><p>Demonio normal: persecución directa al jugador<span class="colon">.</span></p></li>
+          <li><p>Demonio volador: ataque a distancia<span class="colon">.</span></p></li>
+          <li><p>Demonio bomba: detonación al colisionar<span class="colon">.</span></p></li>
         </ul>
     
       
-      <li><p>Sistema de ítem y habilidad: escudo (protege al jugador del daño) y
-         habilidad de paralización (detiene temporalmente a los enemigos).</p></li>
+      <li><p>Sistema de ítem y habilidad<span class="colon">:</span> escudo (protege al jugador del daño) y
+         habilidad de paralización (detiene temporalmente a los enemigos)<span class="colon">.</span></p></li>
 
-      <li><p>Interfaz de usuario (UI): barra de vida, barra de durabilidad del escudo 
-        (disminuye con cada uso), barra de energía para la paralización (se recarga al derrotar enemigos) y tiempo de duracion.</p></li>
+      <li><p>Interfaz de usuario (UI)<span class="colon">:</span> barra de vida, barra de durabilidad del escudo 
+        (disminuye con cada uso), barra de energía para la paralización (se recarga al derrotar enemigos) y tiempo de duracion<span class="colon">.</span></p></li>
 
-      <li><p>Ambientación de escenarios: integración de partículas e iluminación para mejorar la atmósfera del.</p></li>
+      <li><p>Ambientación de escenarios<span class="colon">:</span> integración de partículas e iluminación para mejorar la atmósfera del<span class="colon">.</span></p></li>
 
 
  </ul>
@@ -172,7 +172,7 @@
                         <h3>Escudo</h3>
                     </div>            
                       <p> Al recoger el ítem, otorga protección al jugador. Tiene un uso limitado, 
-                        por lo que debe activarse estratégicamente para resistir ataques.</p>
+                        por lo que debe activarse estratégicamente para resistir ataques<span class="colon">.</span></p></li></p>
                     
                       
                 </div>
@@ -188,7 +188,7 @@
                    </div>             
                     <p>Al derrotar enemigos, el jugador acumula energía en una barra de habilidad ubicada debajo 
                         de la barra de vida. Al completarla, puede activar la habilidad de paralización, deteniendo 
-                        temporalmente a todos los enemigos.</p>
+                        temporalmente a todos los enemigos<span class="colon">.</span></p></li></p>
                     
 
                 
@@ -207,7 +207,7 @@
         <p>
             El siguiente código verifica si el jugador cuenta con los recursos necesarios
             para activar la habilidad de paralización (energía suficiente y cargas disponibles) y utiliza
-            una corrutina para controlar su duración.
+            una corrutina para controlar su duración<span class="colon">.</span></p></li>
             <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
         </p>
 
@@ -264,7 +264,7 @@
 <p>
     Como complemento, para detener a los enemigos, utilicé una condición booleana que comprueba si la habilidad
     de paralización está activa o si hay un diálogo en pantalla. Cuando se cumple alguna de estas condiciones,
-    se detiene el movimiento, como se muestra en el siguiente código de uno de los enemigos.
+    se detiene el movimiento, como se muestra en el siguiente código de uno de los enemigos<span class="colon">.</span></p></li>
     <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/21f5b6305060397d720ee8722206bf7308fc3bae/Assets/Scripts/Enemy_Normal.cs#L100-L123" target="_blank" rel="noopener noreferrer" class="code-link">Enemy_Normal.cs</a>
 </p>
 

@@ -578,3 +578,7 @@ display: block;
 .transition-screen.exit-left{
     left: -100%;
 }
+.colon {
+    font-weight: 900;
+    color: #9fd3c7;
+}

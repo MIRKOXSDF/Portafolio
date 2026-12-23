@@ -68,7 +68,7 @@
             <li><i class="fa-solid fa-users"></i> N° de Integrantes<span class="arrow">→</span> 3</li>
             <li><i class="fa-solid fa-clock"></i> Tiempo<span class="arrow">→</span> 4 meses</li>
             <li><i class="fa-solid fa-gear"></i> Motor<span class="arrow">→</span> Unity</li>
-            <li><i class="fa-solid fa-layer-group"></i> Tipo de Proyecto<span class="arrow">→</span> Proyecto universitario/grupal</li>
+            <li><i class="fa-solid fa-gamepad"></i> Tipo de Proyecto<span class="arrow">→</span> Proyecto universitario/grupal</li>
 
             
         </ul>
@@ -130,24 +130,32 @@
    </p>
 
   <ul>
-      <li><p>Sistema del jugador: movimiento y disparo de proyectiles (4 direcciones)<span class="colon">.</span></p></li>
-      <li><p>Inteligencia artificial (IA)<span class="colon">:</span> implementación de comportamientos de patrullaje aleatorio 
-        y persecución mediante NavMesh<span class="colon">.</span></p></li>
+      <li><p>Sistema del jugador: movimiento y disparo de shurikens en 4 direcciones<span class="colon">.</span></p></li>
+      <li><p>Inteligencia artificial (IA)<span class="colon">:</span> implementación de patrullaje aleatorio 
+        y persecución (NavMesh)<span class="colon">.</span></p></li>
       <li><p>Implementación de tres tipos de enemigos<span class="colon">:</span></p></li>
         <ul>
-          <li><p>Demonio normal: persecución directa al jugador<span class="colon">.</span></p></li>
-          <li><p>Demonio volador: ataque a distancia<span class="colon">.</span></p></li>
-          <li><p>Demonio bomba: detonación al colisionar<span class="colon">.</span></p></li>
-        </ul>
+         <li>
+          <p>Demonio normal: detecta al jugador dentro de su campo de visión circular y lo persigue<span class="colon">.</span></p>
+         </li>
+          <li>
+         <p>Demonio volador: detecta al jugador dentro de su campo de visión circular, lo persigue lentamente y realiza ataques a distancia<span class="colon">.</span></p>
+         </li>
+         <li>
+         <p>Demonio bomba: detecta al jugador dentro de su campo de visión circular, lo persigue a gran velocidad y explota al entrar en contacto con él<span class="colon">.</span></p>
+        </li>
+       </ul>
     
       
       <li><p>Sistema de ítem y habilidad<span class="colon">:</span> escudo (protege al jugador del daño) y
          habilidad de paralización (detiene temporalmente a los enemigos)<span class="colon">.</span></p></li>
 
       <li><p>Interfaz de usuario (UI)<span class="colon">:</span> barra de vida, barra de durabilidad del escudo 
-        (disminuye con cada uso), barra de energía para la paralización (se recarga al derrotar enemigos) y tiempo de duracion<span class="colon">.</span></p></li>
+        (disminuye con cada uso), barra de energía para la paralización (se recarga al derrotar enemigos) y el tiempo de duracion<span class="colon">.</span></p></li>
+      <li><p>Implementación de particulas al momento de destruir a un enemigo<span class="colon">.</span></p></li>
 
-      <li><p>Ambientación de escenarios<span class="colon">:</span> integración de partículas e iluminación para mejorar la atmósfera del<span class="colon">.</span></p></li>
+      <li><p>Implementacion de iluminación para escenarios,<span class="colon">.</span></p></li>
+      <li><p>Corrección de errores y ajustes en los sistemas implementados durante el desarrollo<span class="colon">.</span></p></li>
 
 
  </ul>

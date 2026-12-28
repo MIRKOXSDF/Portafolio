@@ -149,11 +149,18 @@
       <li><p>Sistema de ítem y habilidad<span class="colon">:</span> botellas (necesario para activar tu escudo) y
          habilidad de paralización (detiene temporalmente a los enemigos)<span class="colon">.</span></p></li>
 
-      <li><p>Interfaz de usuario (UI)<span class="colon">:</span> barra de vida, barra de energía del escudo 
-        (se llena al recoger botellas), barra de durabilidad del escudo (disminuye con cada uso), barra de energía 
-        para la paralización (se recarga al derrotar enemigos), temporizador del nivel (muestra el tiempo disponible 
-        para completar el nivel), además de menús interactivos, botones de navegación entre escenas<span class="colon">.</span></p></li>
-      <li><p>Implementación de particulas al momento de destruir a un enemigo<span class="colon">.</span></p></li>
+      <li><p>Interfaz de usuario (UI)<span class="colon">:</span> 
+        <ul>
+         <li><p>Barra de vida del jugador<span class="colon">.</span></p></li>
+         <li><p>Barra de energía del escudo (se llena al recoger botellas)<span class="colon">.</span></p></li>
+         <li><p>Barra de energía para la paralización (se recarga al derrotar enemigos), al completar 
+            la barra aparece un  temporizador de cuando dura la habilidad.<span class="colon">.</span></p></li>
+         <li><p>Temporizador (muestra el tiempo que dura el nivel)<span class="colon">.</span></p></li>
+         <li><p>Menús interactivos y botones de navegación entre escenas<span class="colon">.</span></p></li>
+         <li><p>Botón de mute<span class="colon">.</span></p></li>
+
+
+       </ul>
 
       <li><p>Implementación de iluminación para escenarios<span class="colon">.</span></p></li>
       <li><p>Corrección de errores y ajustes en los sistemas implementados durante el desarrollo<span class="colon">.</span></p></li>
@@ -180,7 +187,7 @@
                     <div class="resp-title">
                         <h3>Botellas</h3>
                     </div>            
-                      <p> Al recoger el ítem, otorga protección al jugador. Tiene un uso limitado, 
+                      <p> Al recoger el ítem, otorga protección al jugador. Tiene un uso limitado (lo muestra en la barra de energia del escudo)
                         por lo que debe activarse estratégicamente para resistir ataques<span class="colon">.</span></p> 
                     
                       

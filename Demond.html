@@ -144,7 +144,7 @@
          <p>Demonio bomba<span class="colon">:</span> detecta al jugador dentro de su rango de detección, lo persigue a gran velocidad y explota al entrar en contacto con él<span class="colon">.</span></p>
         </li>
           <li>
-         <p>Portales<span class="colon">:</span> es estatico, detecta al jugador dentro de su rango de detección, y comienza a spawnear enemigos<span class="colon">.</span></p>
+         <p>Portales<span class="colon">:</span> permanece estático, detecta al jugador cuando entra en su rango de detección y comienza a generar enemigos.<span class="colon">.</span></p>
         </li>
        </ul>
     
@@ -191,7 +191,8 @@
                         
                     </div>   
                      <p> El enemigo se desplaza hacia diferentes posiciones aleatorias dentro de un radio determinado, utilizando 
-                        NavMesh para encontrar rutas válidas.<span class="colon">.</span></p>          
+                        NavMesh para encontrar rutas válidas<span class="colon">.</span></p>  
+                    <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>        
                     
                       
                 </div>
@@ -202,39 +203,6 @@
     </div>
 </section>
 
-<section class="project-section">
-    <div class="code-block-section">
-        <h3>FRAGMENTO DE CÓDIGO - Patruallaje Aleatorio</h3>
-
-       
-
-            <pre class="code-content"><code>
-<pre class="code-content"><code>
-<span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">GoToRandomPoint</span>()</span>
-<span class="line"><span class="number">2</span>{</span>
-<span class="line"><span class="number">3</span>    <span class="comment">// Genera una posición aleatoria dentro de un radio.</span></span>
-<span class="line"><span class="number">4</span>    <span class="type">Vector2</span> random = <span class="class">Random</span>.insideUnitCircle * radio;</span>
-<span class="line"><span class="number">5</span></span>
-<span class="line"><span class="number">6</span>    <span class="comment">// Calcula el destino alrededor del enemigo.</span></span>
-<span class="line"><span class="number">7</span>    <span class="type">Vector3</span> destination = transform.position + <span class="keyword">new</span> <span class="type">Vector3</span>(random.x, random.y, 0);</span>
-<span class="line"><span class="number">8</span></span>
-<span class="line"><span class="number">9</span>    <span class="type">NavMeshHit</span> hit;</span>
-<span class="line"><span class="number">10</span></span>
-<span class="line"><span class="number">11</span>    <span class="comment">// Busca una posición válida en el NavMesh.</span></span>
-<span class="line"><span class="number">12</span>    <span class="keyword">if</span> (<span class="class">NavMesh</span>.SamplePosition(destination, <span class="keyword">out</span> hit, radio, <span class="class">NavMesh</span>.AllAreas))</span>
-<span class="line"><span class="number">13</span>    {</span>
-<span class="line"><span class="number">14</span>        <span class="comment">// Asigna el destino al enemigo.</span></span>
-<span class="line"><span class="number">15</span>        agent.SetDestination(hit.position);</span>
-<span class="line"><span class="number">16</span>    }</span>
-<span class="line"><span class="number">17</span></span>
-<span class="line"><span class="number">18</span>    <span class="comment">// Animación de movimiento</span></span>
-<span class="line"><span class="number">19</span>    <span class="keyword">if</span> (animator != <span class="keyword">null</span>)</span>
-<span class="line"><span class="number">20</span>        animator.SetFloat(<span class="string">"runEnemyBas"</span>, Mathf.Abs(player.transform.position.magnitude -</span>
-<span class="line"><span class="number">21</span>            transform.position.magnitude));</span>
-<span class="line"><span class="number">22</span>}</span>
-</code></pre>
-</code></pre>
-</section>
 
 <section class="resp-section">
     <h2>Sistema de Item y Habilidad</h2>

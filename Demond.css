@@ -143,9 +143,15 @@ h1, h2, h3, h4
     padding: 25px;
     transition: all 0.3s ease;
 }
+/* Cuadrícula de una sola tarjeta */
 .projects-grid.single-card {
     grid-template-columns: 1fr;
     justify-items: center;
+}
+
+.projects-grid.single-card .project-card {
+    width: 100%;
+    max-width: 500px;
 }
 .projects-grid {
     display: grid;

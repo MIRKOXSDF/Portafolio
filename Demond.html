@@ -189,7 +189,7 @@
                         <h3>Patrullaje aleatorio</h3>
                         
                     </div>   
-                     <p> Todos los enemigos se desplaza hacia diferentes posiciones aleatorias dentro de un radio determinado, utilizando 
+                     <p> Los enemigos se desplaza hacia diferentes posiciones aleatorias dentro de un radio determinado, utilizando 
                         NavMesh para encontrar rutas válidas<span class="colon">.</span></p>  
                     
                       
@@ -213,8 +213,7 @@
 <section class="project-section">
     <div class="code-block-section">
         <h3>FRAGMENTO DE CÓDIGO - Patrullaje aleatorio</h3>
-         <p>
-           
+         <p>        
 Este código muestra cómo se implementa el desplazamiento aleatorio del Demonio_Normal, cuya lógica también se utiliza en los demás tipos de enemigos, 
 excepto en los enemigos portal.<span class="colon">.</span>
         </p>
@@ -243,14 +242,6 @@ excepto en los enemigos portal.<span class="colon">.</span>
 <span class="line"><span class="number">22</span>}</span>
 </code></pre>
 
-
- <pre class="code-content"><code>
-<span class="line"><span class="number">1</span></span>
-<span class="line"><span class="number">2</span>    <span class="keyword">if</span> (!agent.pathPending &amp;&amp; agent.remainingDistance &lt;= <span class="number-value">0.2f</span>)</span>
-<span class="line"><span class="number">3</span>    {</span>
-<span class="line"><span class="number">4</span>        <span class="function">GoToRandomPoint</span>();</span>
-<span class="line"><span class="number">5</span>    }</span>
-</code></pre>
       
     </div>
 </section>

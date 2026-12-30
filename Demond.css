@@ -654,7 +654,8 @@ h1, h2, h3, h4
 }
 
 .project-Image{
-    width: 400px;
+    width: 250px;
+    max-width: 100%;    /* para que no se salga en celular */
     margin-bottom: 10px;
 
 }

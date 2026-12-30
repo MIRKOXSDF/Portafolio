@@ -178,7 +178,7 @@
 
 </section>
 <section class="resp-section">
-    <h2>Inteligencia Articial (IA)</h2>
+    <h2>Inteligencia Artificial (IA)</h2>
 
    <div class="projects-grid single-card">
         <!-- PROJECT 1 -->
@@ -213,6 +213,11 @@
 <section class="project-section">
     <div class="code-block-section">
         <h3>FRAGMENTO DE CÓDIGO - Patrullaje aleatorio</h3>
+         <p>
+           
+Este código muestra cómo se implementa el desplazamiento aleatorio del Demonio_Normal, cuya lógica también se utiliza en los demás tipos de enemigos, 
+excepto en los enemigos portal.<span class="colon">.</span>
+        </p>
 <pre class="code-content"><code>
 <span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">GoToRandomPoint</span>()</span>
 <span class="line"><span class="number">2</span>{</span>
@@ -236,6 +241,18 @@
 <span class="line"><span class="number">20</span>        animator.SetFloat(<span class="string">"runEnemyBas"</span>, Mathf.Abs(player.transform.position.magnitude -</span>
 <span class="line"><span class="number">21</span>            transform.position.magnitude));</span>
 <span class="line"><span class="number">22</span>}</span>
+</code></pre>
+
+         <p>     
+Como complementao al codigo anterior esparte va en "Update()" como funcionamiento final<span class="colon">.</span>
+        </p>
+
+ <pre class="code-content"><code>
+<span class="line"><span class="number">15</span></span>
+<span class="line"><span class="number">16</span>    <span class="keyword">if</span> (!agent.pathPending &amp;&amp; agent.remainingDistance &lt;= <span class="number-value">0.2f</span>)</span>
+<span class="line"><span class="number">17</span>    {</span>
+<span class="line"><span class="number">18</span>        <span class="function">GoToRandomPoint</span>();</span>
+<span class="line"><span class="number">19</span>    }</span>
 </code></pre>
       
     </div>

@@ -653,3 +653,23 @@ h1, h2, h3, h4
     color: #9fd3c7;
 }
 
+.project-Image{
+    width: 900px;
+    margin-bottom: 10px;
+
+}
+
+.project-Image img{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+.caption {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    font-style: italic;
+     color: #969696;
+    text-align: left;
+}

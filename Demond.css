@@ -193,6 +193,13 @@ h1, h2, h3, h4
     object-position: center 10%;
     display: block;
 }
+.caption {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    font-style: italic;
+     color: #969696;
+    text-align: left;
+}
 
 .project-cards {
     background: #181818;

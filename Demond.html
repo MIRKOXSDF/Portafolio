@@ -251,49 +251,6 @@
 </section>
 
 
-<section class="project-section">
-    <div class="code-block-section">
-        <h3>FRAGMENTO DE CÓDIGO - Paralización</h3>
-
-        <p>
-            El siguiente código comprueba si el jugador cuenta con la energía y las cargas necesarias para activar la habilidad de paralización. Al activarla, consume los recursos correspondientes y utiliza una corrutina para controlar su duración<span class="colon">.</span>
-            <a href="https://github.com/MIRKOXSDF/Demond-Destroyer/blob/383046472fb15ac19252b682aa385b3268dcaeb4/Assets/Scripts/Ninja.cs#L152-L195" target="_blank" rel="noopener noreferrer" class="code-link">Ninja.cs</a>
-        </p>
-   
-    <pre class="code-content"><code>
-<span class="line"><span class="number">1</span><span class="keyword">void</span> <span class="function">GoToRandomPoint</span>()</span>
-<span class="line"><span class="number">2</span>{</span>
-<span class="line"><span class="number">3</span>    <span class="comment">// Genera una posición aleatoria dentro de un radio.</span></span>
-<span class="line"><span class="number">4</span>    <span class="type">Vector2</span> random = <span class="type">Random</span>.insideUnitCircle * radio;</span>
-<span class="line"><span class="number">5</span></span>
-<span class="line"><span class="number">6</span>    <span class="comment">// Calcula el destino alrededor del enemigo.</span></span>
-<span class="line"><span class="number">7</span>    <span class="type">Vector3</span> destination = transform.position + <span class="keyword">new</span> <span class="type">Vector3</span>(random.x, random.y, <span class="number">0</span>);</span>
-<span class="line"><span class="number">8</span></span>
-<span class="line"><span class="number">9</span>    <span class="type">NavMeshHit</span> hit;</span>
-<span class="line"><span class="number">10</span></span>
-<span class="line"><span class="number">11</span>    <span class="comment">// Busca una posición válida en el NavMesh.</span></span>
-<span class="line"><span class="number">12</span>    <span class="keyword">if</span> (<span class="type">NavMesh</span>.<span class="function">SamplePosition</span>(destination, <span class="keyword">out</span> hit, radio, <span class="type">NavMesh</span>.AllAreas))</span>
-<span class="line"><span class="number">13</span>    {</span>
-<span class="line"><span class="number">14</span>        <span class="comment">// Asigna el destino al enemigo.</span></span>
-<span class="line"><span class="number">15</span>        agent.<span class="function">SetDestination</span>(hit.position);</span>
-<span class="line"><span class="number">16</span>    }</span>
-<span class="line"><span class="number">17</span></span>
-<span class="line"><span class="number">18</span>    <span class="comment">// Animación de movimiento</span></span>
-<span class="line"><span class="number">19</span>    <span class="keyword">if</span> (animator != <span class="keyword">null</span>)</span>
-<span class="line"><span class="number">20</span>        animator.<span class="function">SetFloat</span>(<span class="string">"runEnemyBas"</span>, <span class="type">Mathf</span>.<span class="function">Abs</span>(player.transform.position.magnitude -</span>
-<span class="line"><span class="number">21</span>            transform.position.magnitude));</span>
-<span class="line"><span class="number">22</span>}</span>
-<span class="line"><span class="number">23</span></span>
-</code></pre>
-
-<pre class="code-content"><code>
-<span class="line"><span class="number">24</span><span class="keyword">if</span> (!agent.pathPending && agent.remainingDistance <= <span class="number">0.8f</span>)</span>
-<span class="line"><span class="number">25</span>{</span>
-<span class="line"><span class="number">26</span>    <span class="function">GoToRandomPoint</span>();</span>
-<span class="line"><span class="number">27</span>}</span>
-</code></pre>
- </div>
-</section>
 
          
 
